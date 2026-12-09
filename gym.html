@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07080b">
+<title>12 सप्ताह – जिम फिल्म</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{display:['"Bebas Neue"','Mukta','sans-serif'],body:['Mukta','sans-serif']},colors:{gold:'#e8b04a',ember:'#ff5a36'}}}}</script>
+<style>
+html,body{background:#07080b}
+body{font-family:Mukta,sans-serif;color:#ece8df;min-height:100vh}
+.grain{position:fixed;inset:-50%;pointer-events:none;opacity:.07;z-index:50;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:40;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.7))}
+.beam{position:fixed;top:-20vh;left:50%;width:140vw;height:75vh;margin-left:-70vw;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 30% 0,rgba(232,176,74,.22),transparent 60%),radial-gradient(ellipse at 75% 0,rgba(255,90,54,.16),transparent 60%);animation:drift 14s ease-in-out infinite alternate}
+.lb{position:fixed;left:0;right:0;height:10px;background:#000;z-index:45;border:0 solid rgba(232,176,74,.45)}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,3%)}80%{transform:translate(3%,1%)}}
+@keyframes drift{from{transform:translateX(-6%) scale(1)}to{transform:translateX(6%) scale(1.12)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes pop{50%{transform:scale(1.25)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(232,176,74,0)}50%{box-shadow:0 0 22px 2px rgba(232,176,74,.4)}}
+@keyframes intro{from{opacity:0;letter-spacing:.6em;filter:blur(8px)}to{opacity:1;letter-spacing:.14em;filter:none}}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2s .3s ease forwards}
+.shine{background:linear-gradient(100deg,#ece8df 30%,#e8b04a 50%,#ece8df 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.intro{animation:intro 1.6s .1s cubic-bezier(.2,.7,.2,1) both}
+.card{background:linear-gradient(180deg,#151822,#0d0f15);border:1px solid #242837;border-radius:14px}
+.in{display:block;width:100%;background:#0a0c11;border:1px solid #2a2d3a;border-radius:10px;padding:.55rem .75rem;color:#ece8df;margin-top:.25rem}
+.in:focus,.btn:focus-visible,.chk:focus-visible,a:focus-visible{outline:2px solid #e8b04a;outline-offset:2px}
+.btn{background:linear-gradient(135deg,#e8b04a,#ff5a36);color:#07080b;font-weight:800;border-radius:10px;padding:.6rem 1.2rem;transition:transform .15s,filter .15s;animation:glow 3s infinite}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.tab{flex:1;padding:.55rem .2rem;border:1px solid #2a2d3a;border-radius:10px;font-weight:600;color:#9a9fae;transition:.25s}
+.tab[aria-pressed=true]{background:#ece8df;color:#07080b;border-color:#ece8df}
+.lnk{border:1px solid rgba(232,176,74,.6);color:#e8b04a;border-radius:8px;padding:.1rem .7rem;font-size:.9rem;transition:.2s}
+.lnk:hover{background:#e8b04a;color:#07080b}
+.chk{appearance:none;width:28px;height:28px;flex:none;border:2px solid #3a3e4c;border-radius:8px;display:grid;place-content:center;cursor:pointer;transition:.2s}
+.chk:checked{background:#e8b04a;border-color:#e8b04a;animation:pop .3s}
+.chk:checked::after{content:"✓";color:#07080b;font-weight:800}
+.slot{transition:border-color .3s,background .3s,transform .2s}
+.slot:hover{transform:translateX(3px)}
+.slot.done{border-color:rgba(232,176,74,.6);background:rgba(232,176,74,.07)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="beam"></div><div class="grain"></div><div class="vig"></div>
+<div class="lb top-0 border-b"></div><div class="lb bottom-0 border-t"></div>
+
+<main class="relative z-10 max-w-xl mx-auto px-4 pt-8 pb-16">
+  <header class="text-center mb-5">
+    <p class="font-display text-gold tracking-[.4em] text-sm">A TRANSFORMATION IN 12 WEEKS</p>
+    <h1 class="font-display text-6xl intro shine">THE GYM FILM</h1>
+  </header>
+
+  <nav id="tabs" class="flex gap-2 mb-4">
+    <button class="tab" data-t="w" aria-pressed="true">वर्कआउट</button>
+    <button class="tab" data-t="d" aria-pressed="false">आदतें</button>
+    <button class="tab" data-t="b" aria-pressed="false">बॉडी</button>
+    <button class="tab" data-t="p" aria-pressed="false">प्रोग्रेस</button>
+  </nav>
+
+  <div id="bar" class="flex gap-2 items-center mb-4">
+    <button id="prev" class="tab !flex-none w-12 text-xl" aria-label="पिछला दिन">‹</button>
+    <input type="date" id="date" class="in !mt-0 flex-1 text-center" aria-label="तारीख चुनें">
+    <button id="next" class="tab !flex-none w-12 text-xl" aria-label="अगला दिन">›</button>
+  </div>
+
+  <div id="out" class="space-y-3"></div>
+  <div id="daily" class="space-y-3" hidden></div>
+  <div id="body" class="space-y-3" hidden></div>
+  <div id="prog" class="space-y-3" hidden></div>
+  <p id="status" role="status" class="text-xs text-zinc-400 mt-3 min-h-[1.2em]"></p>
+
+  <details class="card mt-8 p-4">
+    <summary class="cursor-pointer font-semibold">सेटिंग</summary>
+    <label class="block text-sm text-zinc-400 mt-3">Apps Script Web App URL<input id="url" class="in" type="text"></label>
+    <label class="block text-sm text-zinc-400 mt-3">प्लान शुरू होने की तारीख (Sheet से न मिले तब)<input id="start" class="in" type="date"></label>
+    <button id="save" class="btn mt-4">सेव करें</button>
+  </details>
+</main>
+
+<script>
+const DEFAULT_URL="https://script.google.com/macros/s/AKfycbxeP5rk_JV7hGTp9dJ43sfI7Nb6MAsDEl2f4WC0fYPSRDyRZP4mbANrdK0R1Y89cTWd/exec";
+const D="3×10–12";
+const DAYS=["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
+const TITLES=["विश्राम दिवस","Push – छाती · कंधे · ट्राइसेप्स","Pull – पीठ · बाइसेप्स · कोर","Legs – जांघ · हैमस्ट्रिंग · ग्लूट्स · काफ","Cardio & Core – विसरल फैट","Upper Mix – छाती · पीठ · कंधे","Lower + HIIT"];
+const PHASES=[
+ {t:"चरण 1 – आदत बनाना: सही फॉर्म सीखें। लिफ्टिंग के बाद 15 मिनट तेज वॉक।",rest:"45–60 सेकंड"},
+ {t:"चरण 2 – प्रोग्रेसिव ओवरलोड: मुख्य एक्सरसाइज में 2.5–5 kg वजन बढ़ाएं।",rest:"45–60 सेकंड"},
+ {t:"चरण 3 – कटिंग और टोनिंग: हाई इंटेंसिटी, कोर और कार्डियो पर ध्यान।",rest:"45 सेकंड"}];
+
+const $=id=>document.getElementById(id);
+const H=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const safe=u=>/^https?:\/\//i.test(u||"")?u:"";
+const ls={get:(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const hm=m=>{m=Math.round(m);return Math.floor(m/60)+":"+String(m%60).padStart(2,"0")};
+const say=t=>{$("status").textContent=t};
+const enc=encodeURIComponent;
+
+let URL_=ls.get("sheetUrl",DEFAULT_URL),START=ls.get("startDate",""),sheetPlan={},OV=null,logs={},tab="w",tok=0,bodyRows=[];
+
+async function api(action,params,body){
+  if(!URL_)return null;
+  if(body){const r=await fetch(URL_,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action},body))});return r.json()}
+  return (await fetch(URL_+"?"+new URLSearchParams(Object.assign({action},params)))).json();
+}
+async function loadPlan(){
+  let rows=null;
+  if(URL_){try{rows=(await api("plan")).rows}catch(e){}}
+  if(!rows||!rows.length){try{rows=JSON.parse(ls.get("planCache","[]"))}catch(e){rows=[]}if(rows.length)say("ऑफलाइन – पिछला सेव किया प्लान दिख रहा है।")}
+  else ls.set("planCache",JSON.stringify(rows));
+  sheetPlan={};
+  rows.forEach(x=>{const d=Number(x.day);(sheetPlan[d]=sheetPlan[d]||[]).push({name:String(x.name),q:x.search||x.name,reps:x.reps||D,photo:x.photo_url||"",video:x.video_url||"",order:Number(x.order)||0})});
+  Object.values(sheetPlan).forEach(a=>a.sort((p,q)=>p.order-q.order));
+}
+async function loadOverview(){
+  OV=null;if(!URL_)return;
+  try{const r=await api("overview");if(r&&r.settings){OV=r;if(r.settings.startDate)START=r.settings.startDate}}
+  catch(e){say("Sheet से जुड़ नहीं पाया – URL और इंटरनेट जांचें।")}
+}
+async function loadLogs(date){
+  logs=JSON.parse(ls.get("logs:"+date,"{}"));
+  if(URL_){try{
+    const rows=(await api("logs",{date})).rows;logs={};
+    rows.forEach(x=>{logs[x.exercise]={weight:x.weight,done:x.done===true||String(x.done).toLowerCase()==="true"}});
+    const n=rows.filter(x=>logs[x.exercise].done).length;
+    say(rows.length?`Sheet में इस तारीख के ${rows.length} लॉग मिले, ${n} ticked`:"इस तारीख का कोई लॉग नहीं – सब unchecked");
+  }catch(e){say("Sheet से लॉग नहीं मिला – लोकल डेटा दिख रहा है।")}}
+}
+const timers={};
+function saveLog(date,name){
+  const l=logs[name];ls.set("logs:"+date,JSON.stringify(logs));
+  if(!URL_)return say("सेव हुआ (सिर्फ इस फोन में)");
+  clearTimeout(timers[name]);say("सेव हो रहा है…");
+  timers[name]=setTimeout(()=>api("log",null,{date,exercise:name,weight:l.weight||"",done:!!l.done}).then(()=>say("Sheet में सेव हुआ ✓")).catch(()=>say("Sheet में सेव नहीं हुआ – इंटरनेट या URL जांचें।")),400);
+}
+
+/* ---------- वर्कआउट ---------- */
+async function render(){
+  const my=++tok,ds=$("date").value;if(!ds)return;
+  const dt=parse(ds),dow=dt.getDay(),items=sheetPlan[dow]||[];
+  $("out").innerHTML=`<div class="card p-5 text-zinc-400">लोड हो रहा है…</div>`;
+  await loadLogs(ds);if(my!==tok)return;
+  let week=null,ph=null;
+  if(START){const diff=Math.floor((dt-parse(START))/864e5);if(diff>=0){week=Math.floor(diff/7)+1;if(week<=12)ph=PHASES[week<=4?0:week<=8?1:2]}}
+  let h=`<section class="rise card p-5"><p class="font-display text-gold tracking-[.3em] text-sm">${week&&week<=12?`WEEK ${week} / 12`:"SCENE"}</p><h2 class="font-display text-5xl tracking-wider shine">${DAYS[dow]}</h2><p class="text-zinc-400">${TITLES[dow]}</p><div class="mt-3 h-1.5 bg-white/10 rounded overflow-hidden"><i id="m" class="block h-full w-0 bg-gradient-to-r from-gold to-ember transition-all duration-700"></i></div><p id="mt" class="text-xs text-zinc-400 mt-1"></p></section>`;
+  if(!START)h+=`<p class="card border-l-4 !border-l-gold p-3 text-sm">Sheet के Progress टैब में start date भरें, तब सप्ताह और चरण दिखेंगे।</p>`;
+  else if(week===null)h+=`<p class="card p-3 text-sm">यह तारीख प्लान शुरू होने से पहले की है।</p>`;
+  else if(!ph)h+=`<p class="card p-3 text-sm">12 सप्ताह पूरे हो चुके हैं। 🎉</p>`;
+  else h+=`<p class="rise card border-l-4 !border-l-gold p-3 text-sm">${ph.t}${week>4&&week<=8&&dow===6?" आज 15 मिनट HIIT कार्डियो भी जोड़ें।":""}</p>`;
+  if(dow===0)h+=`<div class="card p-4 text-zinc-400">जिम बंद। 8,000 कदम चलें, हल्की स्ट्रेचिंग करें, और सुबह खाली पेट वजन चेक करें।</div>`;
+  else if(!items.length)h+=`<div class="card p-4 text-zinc-400">इस दिन के लिए Sheet के Plan टैब में कोई एक्सरसाइज़ नहीं मिली।</div>`;
+  else{
+    const rest=ph?ph.rest:"45–60 सेकंड";
+    h+=`<div class="card border-dashed p-3 flex gap-3 text-zinc-400"><span class="font-display text-2xl text-gold w-14">8:00</span>वार्म-अप (10 मिनट)</div>`;
+    items.forEach((e,i)=>{
+      const st=490+i*6.5,l=logs[e.name]||{};
+      const photo=safe(e.photo)||`https://www.google.com/search?tbm=isch&q=${enc(e.q+" exercise")}`;
+      const video=safe(e.video)||`https://www.youtube.com/results?search_query=${enc(e.q+" proper form")}`;
+      h+=`<div class="slot card p-3 rise${l.done?" done":""}" style="--d:${(i*.06).toFixed(2)}s" data-n="${H(e.name)}"><div class="flex gap-3 items-start"><span class="font-display text-2xl text-gold w-14 leading-8">${hm(st)}</span><div class="flex-1"><div class="font-semibold">${H(e.name)}</div><div class="text-xs text-zinc-400">${H(e.reps)} · आराम ${rest}</div></div><input type="checkbox" class="chk" ${l.done?"checked":""} aria-label="${H(e.name)} पूरा हुआ"></div><div class="flex flex-wrap gap-2 items-center mt-3 pl-[4.25rem]">${/\.(jpe?g|png|webp|gif)(\?|$)/i.test(e.photo)?`<img class="w-14 h-14 rounded-lg object-cover" loading="lazy" src="${H(safe(e.photo))}" alt="${H(e.name)}">`:""}<a class="lnk" href="${H(photo)}" target="_blank" rel="noopener">फोटो</a><a class="lnk" href="${H(video)}" target="_blank" rel="noopener">वीडियो</a><input class="wt in !mt-0 !w-24 !py-1" type="text" inputmode="decimal" placeholder="वजन kg" aria-label="${H(e.name)} वजन" value="${H(l.weight)}"></div></div>`;
+    });
+    h+=`<div class="card border-dashed p-3 flex gap-3 text-zinc-400"><span class="font-display text-2xl text-gold w-14">9:15</span>कार्डियो / स्ट्रेचिंग (15 मिनट)</div>`;
+  }
+  $("out").innerHTML=h;meter();
+  document.querySelectorAll(".slot[data-n]").forEach(s=>{
+    const n=s.dataset.n;
+    s.querySelector(".chk").onchange=ev=>{(logs[n]=logs[n]||{}).done=ev.target.checked;s.classList.toggle("done",ev.target.checked);meter();saveLog(ds,n)};
+    s.querySelector(".wt").onchange=ev=>{(logs[n]=logs[n]||{}).weight=ev.target.value.trim();saveLog(ds,n)};
+  });
+}
+function meter(){
+  const a=document.querySelectorAll(".slot[data-n]"),d=document.querySelectorAll(".slot.done[data-n]");
+  if(!$("m"))return;$("m").style.width=(a.length?d.length/a.length*100:0)+"%";$("mt").textContent=`${d.length}/${a.length} एक्सरसाइज़ पूरी`;
+}
+
+/* ---------- रोज़ की आदतें ---------- */
+const dflt=()=>Object.assign({water:3.5,protein:135,calories:2050,sleep:7.5},OV&&OV.settings||{});
+const score=o=>{const s=dflt();return [+o.water>=s.water,+o.protein>=s.protein,o.calories!==""&&o.calories!=null&&+o.calories<=s.calories,+o.sleep>=s.sleep,o.whey==="Y"].filter(Boolean).length};
+async function renderDaily(){
+  const my=++tok,ds=$("date").value;let v=JSON.parse(ls.get("daily:"+ds,"{}")),found=false;
+  if(OV){const r=OV.daily.find(x=>x.date===ds);if(r){v=r;found=true}else say("यह तारीख 12-सप्ताह के प्लान की सीमा से बाहर है।")}
+  else if(URL_){try{const r=await api("daily",{date:ds});if(r.row)v=r.row;else if(r.error)say(r.error)}catch(e){}}
+  if(my!==tok)return;
+  const n=(id,l,ph)=>`<label class="text-sm text-zinc-400">${l}<input id="d_${id}" class="in" type="text" inputmode="decimal" placeholder="${ph}" value="${H(v[id])}"></label>`;
+  const yn=(id,l)=>`<label class="text-sm text-zinc-400">${l}<select id="d_${id}" class="in"><option value=""></option><option${v[id]==="Y"?" selected":""}>Y</option><option${v[id]==="N"?" selected":""}>N</option></select></label>`;
+  $("daily").innerHTML=`<section class="rise card p-5"><p class="font-display text-gold tracking-[.3em] text-sm">DAILY LOG</p><h2 class="font-display text-5xl tracking-wider shine">${DAYS[parse(ds).getDay()]}</h2><p class="text-zinc-400">आज की आदतें · स्कोर <b id="sc" class="text-gold">${v.score!==""&&v.score!=null?v.score:"–"}</b>/5</p></section><div class="rise card p-4 grid grid-cols-2 gap-3" style="--d:.1s">${n("water","पानी (लीटर)","3.5")}${n("protein","प्रोटीन (g)","135")}${n("calories","कैलोरी","2000")}${n("steps","कदम","8000")}${n("sleep","नींद (घंटे)","7.5")}${yn("gym","जिम किया?")}${yn("whey","व्हे प्रोटीन?")}</div><label class="block text-sm text-zinc-400">नोट<input id="d_notes" class="in" type="text" value="${H(v.notes)}"></label><button id="dsave" class="btn">सेव करें</button>`;
+  $("dsave").onclick=async()=>{
+    const o={date:ds};["water","protein","calories","steps","sleep","gym","whey","notes"].forEach(k=>o[k]=$("d_"+k).value.trim());
+    ls.set("daily:"+ds,JSON.stringify(o));
+    const any=["water","protein","calories","steps","sleep","gym","whey"].some(k=>o[k]!=="");
+    if(any)$("sc").textContent=score(o);
+    if(OV&&found)Object.assign(OV.daily.find(x=>x.date===ds),o,{score:any?score(o):""});
+    if(!URL_)return say("सेव हुआ (सिर्फ इस फोन में)");
+    say("सेव हो रहा है…");try{const r=await api("daily",null,o);say(r.ok?"Sheet में सेव हुआ ✓":r.error)}catch(e){say("Sheet में सेव नहीं हुआ।")}
+  };
+}
+
+/* ---------- बॉडी ---------- */
+async function renderBody(){
+  const my=++tok;
+  if(OV)bodyRows=OV.body;
+  else if(URL_){try{bodyRows=(await api("body")).rows||[]}catch(e){say("Sheet से डेटा नहीं मिला।")}}
+  else bodyRows=JSON.parse(ls.get("body","[]"));
+  if(my!==tok)return;
+  let wk=0;if(START)wk=Math.min(Math.max(Math.floor((new Date()-parse(START))/864e5/7)+1,0),12);
+  const fl=[["weight","वजन (kg)"],["waist","कमर (cm)"],["chest","छाती (cm)"],["hips","हिप्स (cm)"],["arm","बाजू (cm)"],["thigh","जांघ (cm)"]],keys=fl.map(f=>f[0]).concat("notes");
+  $("body").innerHTML=`<section class="rise card p-5"><p class="font-display text-gold tracking-[.3em] text-sm">BODY TRACKER</p><h2 class="font-display text-5xl tracking-wider shine">हर रविवार</h2><p class="text-zinc-400">सुबह खाली पेट वजन और माप लें</p></section><div class="rise card p-4 space-y-3" style="--d:.1s"><label class="block text-sm text-zinc-400">सप्ताह<select id="b_week" class="in">${[...Array(13).keys()].map(i=>`<option value="${i}"${i===wk?" selected":""}>${i===0?"0 (शुरुआत)":i}</option>`).join("")}</select></label><div class="grid grid-cols-2 gap-3">${fl.map(([k,l])=>`<label class="text-sm text-zinc-400">${l}<input id="b_${k}" class="in" type="text" inputmode="decimal"></label>`).join("")}</div><label class="block text-sm text-zinc-400">नोट<input id="b_notes" class="in" type="text"></label><div class="flex items-center gap-3"><button id="bsave" class="btn">सेव करें</button><span id="bt" class="text-sm text-gold"></span></div></div><h3 class="font-display text-2xl tracking-wider text-gold pt-2">अब तक का वजन</h3><div id="bh" class="space-y-2"></div>`;
+  const fill=()=>{const r=bodyRows.find(x=>+x.week===+$("b_week").value)||{};keys.forEach(k=>$("b_"+k).value=r[k]??"");$("bt").textContent=r.target?`टारगेट ${(+r.target).toFixed(1)} kg`:""};
+  const hist=()=>{$("bh").innerHTML=bodyRows.filter(r=>r.weight!==""&&r.weight!=null).map(r=>`<div class="card p-3 flex justify-between"><span>सप्ताह ${r.week}</span><b>${r.weight} kg${r.target?` <small class="text-zinc-400 font-normal">/ टारगेट ${(+r.target).toFixed(1)}</small>`:""}</b></div>`).join("")||`<div class="card p-3 text-zinc-400">अभी कोई वजन दर्ज नहीं है।</div>`};
+  $("b_week").onchange=fill;fill();hist();
+  $("bsave").onclick=async()=>{
+    const o={week:+$("b_week").value};keys.forEach(k=>o[k]=$("b_"+k).value.trim());
+    const i=bodyRows.findIndex(x=>+x.week===o.week);if(i>=0)Object.assign(bodyRows[i],o);else bodyRows.push(o);
+    bodyRows.sort((a,b)=>a.week-b.week);hist();
+    if(!URL_){ls.set("body",JSON.stringify(bodyRows));return say("सेव हुआ (सिर्फ इस फोन में)")}
+    say("सेव हो रहा है…");try{const r=await api("body",null,o);say(r.ok?"Sheet में सेव हुआ ✓":r.error)}catch(e){say("Sheet में सेव नहीं हुआ।")}
+  };
+}
+
+/* ---------- प्रोग्रेस ---------- */
+function chart(rows){
+  const pts=rows.filter(r=>r.weight!==""&&r.weight!=null).map(r=>({w:+r.week,v:+r.weight})),tg=rows.filter(r=>r.target).map(r=>({w:+r.week,v:+r.target}));
+  const all=pts.concat(tg).map(p=>p.v);if(!all.length)return"";
+  const lo=Math.min(...all)-1,hi=Math.max(...all)+1,X=w=>24+w*(284/12),Y=v=>140-(v-lo)/(hi-lo)*120;
+  const ln=a=>a.map((p,i)=>(i?"L":"M")+X(p.w).toFixed(1)+" "+Y(p.v).toFixed(1)).join("");
+  return `<svg viewBox="0 0 320 160" class="w-full" role="img" aria-label="वजन बनाम टारगेट"><text x="0" y="24" fill="#8a8f9c" font-size="9">${hi.toFixed(0)}</text><text x="0" y="142" fill="#8a8f9c" font-size="9">${lo.toFixed(0)}</text><path d="${ln(tg)}" fill="none" stroke="#e8b04a" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>${pts.length?`<path class="draw" pathLength="1" d="${ln(pts)}" fill="none" stroke="#ff5a36" stroke-width="2.5" stroke-linecap="round"/>`:""}${pts.map(p=>`<circle cx="${X(p.w)}" cy="${Y(p.v)}" r="3.5" fill="#ff5a36"/>`).join("")}<text x="24" y="156" fill="#8a8f9c" font-size="9">सप्ताह 0 → 12</text></svg>`;
+}
+function renderProg(){
+  ++tok;
+  if(!OV){$("prog").innerHTML=`<div class="card p-4 text-zinc-400">Sheet से डेटा नहीं मिला। Code.gs का नया version deploy करें और URL जांचें।</div>`;return}
+  const s=OV.summary,T=[["अभी का वजन",s.current,"kg"],["अब तक घटा",s.lost,"kg"],["लक्ष्य तक बाकी",s.left,"kg"],["प्लान सप्ताह",s.week,"/12"],["जिम के दिन",s.gymDays,""],["पूरी एक्सरसाइज़",s.ticked,""],["औसत पानी",s.avgWater,"L"],["औसत प्रोटीन",s.avgProtein,"g"],["औसत कदम",s.avgSteps,""],["औसत नींद",s.avgSleep,"h"],["औसत स्कोर",s.avgScore,"/5"]];
+  const rec=OV.daily.filter(r=>r.score!==""&&r.score!=null).slice(-7).reverse();
+  $("prog").innerHTML=`<section class="rise card p-5"><p class="font-display text-gold tracking-[.3em] text-sm">THE STORY SO FAR</p><h2 class="font-display text-5xl tracking-wider shine">प्रोग्रेस</h2></section><div class="grid grid-cols-2 gap-3">${T.map((t,i)=>`<div class="card p-3 rise" style="--d:${(i*.05).toFixed(2)}s"><div class="text-xs text-zinc-400">${t[0]}</div><div class="font-display text-4xl text-gold">${t[1]===""||t[1]==null?"–":`<span class="cu" data-to="${t[1]}">0</span>`}<small class="font-body text-sm text-zinc-400 ml-1">${t[2]}</small></div></div>`).join("")}</div><div class="card p-4 rise" style="--d:.4s"><h3 class="font-display text-2xl tracking-wider text-gold">वजन बनाम टारगेट</h3>${chart(OV.body)||`<p class="text-zinc-400 text-sm">वजन दर्ज करने पर ग्राफ दिखेगा।</p>`}<p class="text-xs text-zinc-400"><span class="text-ember">●</span> आपका वजन &nbsp; <span class="text-gold">- - -</span> प्लान टारगेट</p></div><div class="card p-4 rise" style="--d:.5s"><h3 class="font-display text-2xl tracking-wider text-gold mb-2">पिछले दिन</h3>${rec.map(r=>`<div class="flex justify-between border-t border-white/5 py-1.5 text-sm"><span>${r.date.slice(5)}</span><span class="text-zinc-400">${r.water||"–"}L · ${r.protein||"–"}g · ${r.steps||"–"} कदम · जिम ${r.gym||"–"}</span><b class="text-gold">${r.score}/5</b></div>`).join("")||`<p class="text-zinc-400 text-sm">अभी कोई दैनिक एंट्री नहीं।</p>`}</div>`;
+  document.querySelectorAll(".cu").forEach(el=>{
+    const to=Number(el.dataset.to),dec=Number.isInteger(to)?0:1,t0=performance.now();
+    (function f(t){const p=Math.min((t-t0)/900,1);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(f)})(t0);
+  });
+}
+
+/* ---------- नेविगेशन ---------- */
+function refresh(){({w:render,d:renderDaily,b:renderBody,p:renderProg})[tab]()}
+function shift(n){const d=parse($("date").value);d.setDate(d.getDate()+n);$("date").value=iso(d);refresh()}
+document.querySelectorAll("#tabs .tab").forEach(b=>b.onclick=()=>{
+  tab=b.dataset.t;document.querySelectorAll("#tabs .tab").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  $("out").hidden=tab!=="w";$("daily").hidden=tab!=="d";$("body").hidden=tab!=="b";$("prog").hidden=tab!=="p";
+  $("bar").style.display=tab==="w"||tab==="d"?"":"none";refresh();
+});
+$("prev").onclick=()=>shift(-1);$("next").onclick=()=>shift(1);$("date").onchange=refresh;
+$("save").onclick=async()=>{
+  URL_=$("url").value.trim();START=$("start").value||START;ls.set("sheetUrl",URL_);ls.set("startDate",$("start").value);
+  say("सेटिंग सेव हुई। Sheet से दोबारा लोड कर रहा है…");await Promise.all([loadPlan(),loadOverview()]);refresh();
+};
+(async()=>{
+  $("url").value=URL_;$("start").value=START;$("date").value=iso(new Date());
+  say("Sheet से डेटा ला रहा है…");
+  await Promise.all([loadPlan(),loadOverview()]);
+  say(OV?"Sheet से जुड़ गया ✓":"");refresh();
+})();
+</script>
+</body>
+</html>
