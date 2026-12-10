@@ -43,6 +43,10 @@ body{font-family:Mukta,sans-serif;color:#ece8df;min-height:100vh}
 .slot{transition:border-color .3s,background .3s,transform .2s}
 .slot:hover{transform:translateX(3px)}
 .slot.done{border-color:rgba(232,176,74,.6);background:rgba(232,176,74,.07)}
+.meal{position:relative}
+.tl{position:relative;margin-left:.55rem;padding-left:1.5rem;border-left:1px dashed rgba(232,176,74,.4)}
+.meal::before{content:"";position:absolute;left:-1.95rem;top:1.15rem;width:12px;height:12px;border-radius:50%;background:#07080b;border:2px solid #e8b04a;transition:.3s}
+.meal.done::before{background:#e8b04a;box-shadow:0 0 14px #e8b04a}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}
 </style>
 </head>
@@ -193,13 +197,19 @@ async function renderDiet(){
   if(URL_){try{const r=(await api("dietlog",{date:ds})).rows;dl={};r.forEach(x=>{dl[x.meal]=x.done===true||String(x.done).toLowerCase()==="true"})}catch(e){}}
   if(my!==tok)return;
   const items=rows.filter(r=>+r.day===dow).sort((a,b)=>a.order-b.order);
-  let h=`<section class="rise card p-5"><p class="font-display text-gold tracking-[.3em] text-sm">DAILY MEAL PLAN</p><h2 class="font-display text-5xl tracking-wider shine">${DAYS[dow]}</h2><p class="text-zinc-400">~1,950–2,050 Kcal · प्रोटीन 125–145g · 3.5 L पानी</p><div class="mt-3 h-1.5 bg-white/10 rounded overflow-hidden"><i id="dm" class="block h-full w-0 bg-gradient-to-r from-gold to-ember transition-all duration-700"></i></div><p id="dmt" class="text-xs text-zinc-400 mt-1"></p></section>`;
+  let h=`<section class="rise card p-5"><p class="font-display text-gold tracking-[.3em] text-sm">DAILY MEAL PLAN</p><h2 class="font-display text-5xl tracking-wider shine">${DAYS[dow]}</h2><div class="flex flex-wrap gap-1.5 mt-2"><span class="text-xs rounded-full px-2.5 py-0.5 border text-gold border-gold/40 bg-gold/10">🔥 ~1,950–2,050 Kcal</span><span class="text-xs rounded-full px-2.5 py-0.5 border text-ember border-ember/40 bg-ember/10">💪 125–145g प्रोटीन</span><span class="text-xs rounded-full px-2.5 py-0.5 border text-sky-300 border-sky-400/40 bg-sky-400/10">💧 3.5 L पानी</span></div><div class="mt-3 h-1.5 bg-white/10 rounded overflow-hidden"><i id="dm" class="block h-full w-0 bg-gradient-to-r from-gold to-ember transition-all duration-700"></i></div><p id="dmt" class="text-xs text-zinc-400 mt-1"></p></section>`;
   if(!items.length)h+=`<div class="card p-4 text-zinc-400">इस दिन का डाइट प्लान Sheet के Diet टैब में नहीं मिला। Diet_Sheet.xlsx इंपोर्ट करें।</div>`;
+  const parts=s=>{const o=[];let d=0,c="";for(const ch of String(s||"")){if(ch==="(")d++;if(ch===")")d--;if(ch==="+"&&d===0){o.push(c.trim());c=""}else c+=ch}if(c.trim())o.push(c.trim());return o};
+  const ico=m=>/उठने/.test(m)?"🌅":/प्री/.test(m)?"🍌":/जिम/.test(m)?"💧":/पोस्ट|नाश्ता/.test(m)?"🍳":/लंच/.test(m)?"🍛":/स्नैक/.test(m)?"🥜":/डिनर/.test(m)?"🌙":"🍽️";
+  const chip=(t,c)=>`<span class="text-xs rounded-full px-2.5 py-0.5 border ${c}">${H(t)}</span>`;
+  h+=`<div class="tl space-y-3">`;
   items.forEach((e,i)=>{
-    const opts=String(e.options||"").split("|").map(x=>x.trim()).filter(Boolean),d=dl[e.meal];
-    const meta=[e.kcal,e.protein].filter(Boolean).join(" · ");
-    h+=`<div class="meal slot card p-3 rise${d?" done":""}" style="--d:${(i*.06).toFixed(2)}s" data-n="${H(e.meal)}"><div class="flex gap-3 items-start"><span class="font-display text-xl text-gold w-[4.5rem] leading-8">${H(e.time)}</span><div class="flex-1"><div class="text-xs text-zinc-400">${H(e.meal)}</div><div class="font-semibold">${H(e.menu)}</div>${meta?`<div class="text-xs text-gold mt-1">${H(meta)}</div>`:""}${e.benefit?`<div class="text-xs text-zinc-400">${H(e.benefit)}</div>`:""}</div><input type="checkbox" class="chk" ${d?"checked":""} aria-label="${H(e.meal)} खा लिया"></div>${opts.length?`<details class="mt-2 pl-[4.75rem] text-sm text-zinc-400"><summary class="cursor-pointer text-gold">बदलने के विकल्प</summary><ul class="list-disc pl-5 mt-1 space-y-1">${opts.map(o=>`<li>${H(o)}</li>`).join("")}</ul></details>`:""}</div>`;
+    const opts=String(e.options||"").split("|").map(x=>x.trim()).filter(Boolean),d=dl[e.meal],menu=String(e.menu||""),must=/^अनिवार्य:/.test(menu);let tag="";
+    const pp=parts(menu.replace(/^अनिवार्य:\s*/,"")).map(p=>{const t=p.match(/^\((वेज|अंडा)\)\s*/);if(t){tag=t[1];return p.slice(t[0].length)}return p});
+    const chips=[must?chip("⚡ अनिवार्य","text-white border-white/30 bg-white/10"):"",tag==="वेज"?chip("🌱 वेज","text-emerald-300 border-emerald-400/40 bg-emerald-400/10"):tag?chip("🥚 अंडा","text-amber-200 border-amber-300/40 bg-amber-300/10"):"",e.kcal?chip("🔥 "+e.kcal,"text-gold border-gold/40 bg-gold/10"):"",e.protein?chip("💪 "+e.protein,"text-ember border-ember/40 bg-ember/10"):""].join("");
+    h+=`<div class="meal slot card p-4 rise${d?" done":""}" style="--d:${(i*.06).toFixed(2)}s" data-n="${H(e.meal)}"><div class="flex items-center gap-2"><span class="font-display text-xl text-gold whitespace-nowrap bg-gold/10 border border-gold/30 rounded-full px-3 leading-7">${H(e.time)}</span><span class="text-xs text-zinc-400 flex-1 min-w-0">${ico(e.meal)} ${H(e.meal)}</span><input type="checkbox" class="chk" ${d?"checked":""} aria-label="${H(e.meal)} खा लिया"></div><ul class="mt-3 space-y-1.5">${pp.map(p=>`<li class="flex gap-2"><i class="mt-2.5 w-1.5 h-1.5 rounded-full bg-gold/70 shrink-0"></i><span class="font-semibold">${H(p)}</span></li>`).join("")}</ul>${chips?`<div class="flex flex-wrap gap-1.5 mt-3">${chips}</div>`:""}${e.benefit?`<p class="text-xs text-zinc-400 mt-2 italic">${H(e.benefit)}</p>`:""}${opts.length?`<details class="mt-3 text-sm text-zinc-400"><summary class="cursor-pointer text-gold">🔁 बदलने के विकल्प (${opts.length})</summary><ul class="mt-2 space-y-1.5">${opts.map(o=>`<li class="flex gap-2"><i class="mt-2.5 w-1.5 h-1.5 rounded-full bg-zinc-600 shrink-0"></i><span>${H(o)}</span></li>`).join("")}</ul></details>`:""}</div>`;
   });
+  h+=`</div>`;
   h+=`<details class="card p-4 text-sm text-zinc-300"><summary class="cursor-pointer font-semibold text-gold">प्लेट मेथड और जरूरी टिप्स</summary><ul class="list-disc pl-5 mt-2 space-y-1.5"><li>लंच और डिनर प्लेट: 50% हरी सब्जियां व सलाद, 30% लीन प्रोटीन, 20% अनाज (1–2 रोटी या 1 कटोरी चावल)।</li><li>विसरल फैट घटाने के लिए चीनी, मिठाई, बिस्किट, नमकीन, समोसा, मैदा, कोल्ड ड्रिंक्स और पैकेट वाले जूस बंद करें। मीठे की इच्छा हो तो 1 मौसमी फल खाएं।</li><li>बोन मास के लिए रोज़ लंच में 1 कटोरी दही या छाछ लें और सुबह 15–20 मिनट धूप लें।</li><li>पूरे दिन में तेल/घी कुल 2–3 छोटे चम्मच से ज्यादा न लें।</li></ul></details>`;
   $("diet").innerHTML=h;dmeter();
   document.querySelectorAll(".meal").forEach(s=>{
