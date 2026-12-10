@@ -56,8 +56,9 @@ body{font-family:Mukta,sans-serif;color:#ece8df;min-height:100vh}
     <h1 class="font-display text-6xl intro shine">THE GYM FILM</h1>
   </header>
 
-  <nav id="tabs" class="flex gap-2 mb-4">
+  <nav id="tabs" class="flex gap-1.5 mb-4 text-sm">
     <button class="tab" data-t="w" aria-pressed="true">वर्कआउट</button>
+    <button class="tab" data-t="m" aria-pressed="false">डाइट</button>
     <button class="tab" data-t="d" aria-pressed="false">आदतें</button>
     <button class="tab" data-t="b" aria-pressed="false">बॉडी</button>
     <button class="tab" data-t="p" aria-pressed="false">प्रोग्रेस</button>
@@ -70,6 +71,7 @@ body{font-family:Mukta,sans-serif;color:#ece8df;min-height:100vh}
   </div>
 
   <div id="out" class="space-y-3"></div>
+  <div id="diet" class="space-y-3" hidden></div>
   <div id="daily" class="space-y-3" hidden></div>
   <div id="body" class="space-y-3" hidden></div>
   <div id="prog" class="space-y-3" hidden></div>
@@ -103,6 +105,7 @@ const hm=m=>{m=Math.round(m);return Math.floor(m/60)+":"+String(m%60).padStart(2
 const say=t=>{$("status").textContent=t};
 const enc=encodeURIComponent;
 
+let dietRows=[];
 let URL_=ls.get("sheetUrl",DEFAULT_URL),START=ls.get("startDate",""),sheetPlan={},OV=null,logs={},tab="w",tok=0,bodyRows=[];
 
 async function api(action,params,body){
@@ -179,6 +182,40 @@ function meter(){
   if(!$("m"))return;$("m").style.width=(a.length?d.length/a.length*100:0)+"%";$("mt").textContent=`${d.length}/${a.length} एक्सरसाइज़ पूरी`;
 }
 
+/* ---------- डाइट ---------- */
+async function renderDiet(){
+  const my=++tok,ds=$("date").value,dow=parse(ds).getDay();
+  $("diet").innerHTML=`<div class="card p-5 text-zinc-400">लोड हो रहा है…</div>`;
+  let rows=null;
+  if(URL_){try{rows=(await api("diet")).rows;ls.set("dietCache",JSON.stringify(rows))}catch(e){}}
+  if(!rows||!rows.length){try{rows=JSON.parse(ls.get("dietCache","[]"))}catch(e){rows=[]}}
+  let dl=JSON.parse(ls.get("diet:"+ds,"{}"));
+  if(URL_){try{const r=(await api("dietlog",{date:ds})).rows;dl={};r.forEach(x=>{dl[x.meal]=x.done===true||String(x.done).toLowerCase()==="true"})}catch(e){}}
+  if(my!==tok)return;
+  const items=rows.filter(r=>+r.day===dow).sort((a,b)=>a.order-b.order);
+  let h=`<section class="rise card p-5"><p class="font-display text-gold tracking-[.3em] text-sm">DAILY MEAL PLAN</p><h2 class="font-display text-5xl tracking-wider shine">${DAYS[dow]}</h2><p class="text-zinc-400">~1,950–2,050 Kcal · प्रोटीन 125–145g · 3.5 L पानी</p><div class="mt-3 h-1.5 bg-white/10 rounded overflow-hidden"><i id="dm" class="block h-full w-0 bg-gradient-to-r from-gold to-ember transition-all duration-700"></i></div><p id="dmt" class="text-xs text-zinc-400 mt-1"></p></section>`;
+  if(!items.length)h+=`<div class="card p-4 text-zinc-400">इस दिन का डाइट प्लान Sheet के Diet टैब में नहीं मिला। Diet_Sheet.xlsx इंपोर्ट करें।</div>`;
+  items.forEach((e,i)=>{
+    const opts=String(e.options||"").split("|").map(x=>x.trim()).filter(Boolean),d=dl[e.meal];
+    const meta=[e.kcal,e.protein].filter(Boolean).join(" · ");
+    h+=`<div class="meal slot card p-3 rise${d?" done":""}" style="--d:${(i*.06).toFixed(2)}s" data-n="${H(e.meal)}"><div class="flex gap-3 items-start"><span class="font-display text-xl text-gold w-[4.5rem] leading-8">${H(e.time)}</span><div class="flex-1"><div class="text-xs text-zinc-400">${H(e.meal)}</div><div class="font-semibold">${H(e.menu)}</div>${meta?`<div class="text-xs text-gold mt-1">${H(meta)}</div>`:""}${e.benefit?`<div class="text-xs text-zinc-400">${H(e.benefit)}</div>`:""}</div><input type="checkbox" class="chk" ${d?"checked":""} aria-label="${H(e.meal)} खा लिया"></div>${opts.length?`<details class="mt-2 pl-[4.75rem] text-sm text-zinc-400"><summary class="cursor-pointer text-gold">बदलने के विकल्प</summary><ul class="list-disc pl-5 mt-1 space-y-1">${opts.map(o=>`<li>${H(o)}</li>`).join("")}</ul></details>`:""}</div>`;
+  });
+  h+=`<details class="card p-4 text-sm text-zinc-300"><summary class="cursor-pointer font-semibold text-gold">प्लेट मेथड और जरूरी टिप्स</summary><ul class="list-disc pl-5 mt-2 space-y-1.5"><li>लंच और डिनर प्लेट: 50% हरी सब्जियां व सलाद, 30% लीन प्रोटीन, 20% अनाज (1–2 रोटी या 1 कटोरी चावल)।</li><li>विसरल फैट घटाने के लिए चीनी, मिठाई, बिस्किट, नमकीन, समोसा, मैदा, कोल्ड ड्रिंक्स और पैकेट वाले जूस बंद करें। मीठे की इच्छा हो तो 1 मौसमी फल खाएं।</li><li>बोन मास के लिए रोज़ लंच में 1 कटोरी दही या छाछ लें और सुबह 15–20 मिनट धूप लें।</li><li>पूरे दिन में तेल/घी कुल 2–3 छोटे चम्मच से ज्यादा न लें।</li></ul></details>`;
+  $("diet").innerHTML=h;dmeter();
+  document.querySelectorAll(".meal").forEach(s=>{
+    const n=s.dataset.n;
+    s.querySelector(".chk").onchange=ev=>{
+      const v=ev.target.checked;dl[n]=v;s.classList.toggle("done",v);dmeter();ls.set("diet:"+ds,JSON.stringify(dl));
+      if(!URL_)return say("सेव हुआ (सिर्फ इस फोन में)");
+      say("सेव हो रहा है…");api("dietlog",null,{date:ds,meal:n,done:v}).then(()=>say("Sheet में सेव हुआ ✓")).catch(()=>say("Sheet में सेव नहीं हुआ।"));
+    };
+  });
+}
+function dmeter(){
+  const a=document.querySelectorAll(".meal"),d=document.querySelectorAll(".meal.done");
+  if(!$("dm"))return;$("dm").style.width=(a.length?d.length/a.length*100:0)+"%";$("dmt").textContent=`${d.length}/${a.length} मील पूरे`;
+}
+
 /* ---------- रोज़ की आदतें ---------- */
 const dflt=()=>Object.assign({water:3.5,protein:135,calories:2050,sleep:7.5},OV&&OV.settings||{});
 const score=o=>{const s=dflt();return [+o.water>=s.water,+o.protein>=s.protein,o.calories!==""&&o.calories!=null&&+o.calories<=s.calories,+o.sleep>=s.sleep,o.whey==="Y"].filter(Boolean).length};
@@ -244,12 +281,12 @@ function renderProg(){
 }
 
 /* ---------- नेविगेशन ---------- */
-function refresh(){({w:render,d:renderDaily,b:renderBody,p:renderProg})[tab]()}
+function refresh(){({w:render,m:renderDiet,d:renderDaily,b:renderBody,p:renderProg})[tab]()}
 function shift(n){const d=parse($("date").value);d.setDate(d.getDate()+n);$("date").value=iso(d);refresh()}
 document.querySelectorAll("#tabs .tab").forEach(b=>b.onclick=()=>{
   tab=b.dataset.t;document.querySelectorAll("#tabs .tab").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  $("out").hidden=tab!=="w";$("daily").hidden=tab!=="d";$("body").hidden=tab!=="b";$("prog").hidden=tab!=="p";
-  $("bar").style.display=tab==="w"||tab==="d"?"":"none";refresh();
+  $("out").hidden=tab!=="w";$("diet").hidden=tab!=="m";$("daily").hidden=tab!=="d";$("body").hidden=tab!=="b";$("prog").hidden=tab!=="p";
+  $("bar").style.display=tab==="w"||tab==="d"||tab==="m"?"":"none";refresh();
 });
 $("prev").onclick=()=>shift(-1);$("next").onclick=()=>shift(1);$("date").onchange=refresh;
 $("save").onclick=async()=>{
